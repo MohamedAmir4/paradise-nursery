@@ -1,12 +1,14 @@
 import { useDispatch, useSelector } from 'react-redux';
-import { removeItem, increaseQuantity, decreaseQuantity } from './CartSlice';
-import { Link } from 'react-router-dom';
+import { removeItem, increaseQuantity, decreaseQuantity } from './CartSlice';import { Link, useNavigate } from 'react-router-dom';
 import Navbar from './Navbar';
 
 function CartItem() {
   const dispatch = useDispatch();
   const items = useSelector(state => state.cart.items);
-
+    const navigate = useNavigate();
+    const handleContinueShopping = () => {
+        navigate('/plants');
+    };
   const totalItems = items.reduce((sum, i) => sum + i.quantity, 0);
   const totalCost = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
 
@@ -49,7 +51,7 @@ function CartItem() {
             </div>
 
             <div className="cart-actions">
-              <Link to="/plants" className="continue-btn">← Continue Shopping</Link>
+              <button className="continue-btn" onClick={handleContinueShopping}>← Continue Shopping</button>
               <button className="checkout-btn" onClick={handleCheckout}>Checkout</button>
             </div>
           </>
